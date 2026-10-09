@@ -1,17 +1,20 @@
 {
   "name": "supertools",
-  "description": "Publica y administra tus sitios web de Supertools desde Claude Code, con un comando para conectar tu cuenta.",
-  "version": "2.0.0",
+  "description": "Publica sitios web, trabaja dentro de tus servidores (VPS) y ponles dirección .supertools.cl desde Claude Code, con un comando para conectar tu cuenta.",
+  "version": "2.1.0",
   "author": {
     "name": "Supertools",
     "url": "https://supertools.cl"
   },
   "homepage": "https://supertools.cl/dashboard/hosting/mcp",
   "keywords": [
-    "hosting",
+    "chile",
     "deploy",
+    "hosting",
     "mcp",
+    "ssh",
+    "subdominios",
     "supertools",
-    "chile"
+    "vps"
   ]
 }
