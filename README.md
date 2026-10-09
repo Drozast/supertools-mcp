@@ -95,9 +95,19 @@ al instante y solo tienes que volver a pegar la configuración.
 
 > "Cambia el teléfono de mi página y vuelve a publicarla"
 
-Por dentro son seis herramientas: ver tus sitios, revisar si un nombre está libre,
-publicar una página, traer un proyecto desde GitHub, consultar un sitio y borrarlo.
-Borrar siempre pide confirmación.
+Por dentro son 19 herramientas, en tres grupos:
+
+- **Sitios web:** ver tus sitios, revisar si un nombre está libre, publicar una página, cambiarla,
+  traer un proyecto desde GitHub, consultar un sitio y borrarlo.
+- **Servidores (VPS):** ver tus servidores, ejecutar comandos, leer y escribir archivos, y encender,
+  apagar o reiniciar.
+- **Subdominios:** publicar una aplicación de tu VPS en `tu-nombre.supertools.cl` con HTTPS, ver los
+  que tienes y borrar uno.
+
+Borrar, apagar o reiniciar siempre pide confirmación. Al conectar, tu asistente recibe las
+instrucciones de uso directamente desde Supertools, así que funciona igual en Claude, ChatGPT, Cursor,
+Codex u opencode, sin instalar nada más. Para entrar por SSH o por la terminal web, mira la pestaña
+**Conectar** del panel de tu VPS.
 
 ## Si algo no funciona
 
@@ -116,7 +126,7 @@ curl -s -X POST "https://api.supertools.cl/api/v1/mcp/hosting?api_key=TU-CLAVE" 
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
 ```
 
-Tiene que devolver una lista con seis herramientas. Si da 401, la clave está mala.
+Tiene que devolver una lista con las herramientas (19 con la clave de tu cuenta). Si da 401, la clave está mala.
 
 ---
 
@@ -141,3 +151,9 @@ mala o si te falta plan. Cierra Claude Code, ábrelo de nuevo y listo.
 El plugin además le enseña a Claude a publicar bien: que el sitio se vea en
 teléfono, que no invente tu teléfono ni tus horarios, y que te pida confirmación
 antes de borrar algo.
+
+## Skills del plugin
+
+Además de las instrucciones que entrega el servidor, el plugin trae cuatro guías para Claude Code:
+`publicar-sitio`, `vps` (trabajar dentro de tu servidor con cuidado), `subdominios` (ponerle dirección a una
+aplicación de tu VPS) y `tienda-online` (orientación sobre la tienda llave en mano).
