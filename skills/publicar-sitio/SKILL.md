@@ -45,6 +45,28 @@ un ajuste, parte del HTML que ya escribiste, cámbialo y publica de nuevo sobre 
 mismo slug. Si no tienes el HTML a mano en la conversación, pídeselo o reescríbelo
 confirmando antes los datos, para no perder contenido que él haya puesto.
 
+## Lo que rodea al sitio
+
+- `site_stats`: visitas, visitantes, páginas, de dónde llegan, países y dispositivos.
+  Se miden en el servidor, sin cookies ni script; se recalculan cada 5 minutos.
+- `site_form`: entrega un formulario de contacto listo para pegar en el HTML. Los
+  mensajes llegan al panel y al correo del dueño; no necesita backend. `site_messages`
+  los muestra (`mark_read: true` los marca leídos).
+- `site_versions` lista las publicaciones; `site_rollback` vuelve a una anterior (`version`
+  con el id o `"anterior"`). Solo sitios estáticos.
+
+## Sitio con mini backend
+
+Si la página necesita login, reservas o guardar datos: `deploy_site_backend` la publica
+desde un repositorio Node (package.json con script `start`, escucha en `process.env.PORT`).
+Después `site_backend` con `action`:
+- `database`: crea (si no existe) y muestra su base PostgreSQL; la app la recibe en `DATABASE_URL`.
+- `set_env` con `vars: { NOMBRE: "valor" }` guarda variables y reinicia; `env` las lista.
+- `logs` y `restart`.
+
+Es para UN sitio web. Una aplicación de verdad (varios servicios, colas, mucha carga) va a
+un VPS: ahí están `vps_run_command` y los subdominios.
+
 ## Borrar
 
 `delete_site` es definitivo y no se recupera. Pide confirmación explícita mostrando
