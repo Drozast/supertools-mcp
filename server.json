@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "cl.supertools/hosting",
+  "title": "Supertools",
+  "description": "Hosting web y VPS en Chile: publica sitios, trabaja en tu servidor y ponle dominio desde tu IA.",
+  "websiteUrl": "https://supertools.cl/dashboard/hosting/mcp",
+  "version": "2.1.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.supertools.cl/mcp"
+    }
+  ]
+}
